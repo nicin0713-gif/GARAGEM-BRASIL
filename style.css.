@@ -1,0 +1,258 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101010;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191919;
+  border-bottom: 3px solid #ff6a00;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+header h1 {
+  color: #ff6a00;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+header span {
+  color: #aaa;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #222;
+  padding: 15px;
+}
+
+nav button,
+button {
+  background: #ff6a00;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e65f00;
+}
+
+main {
+  width: 95%;
+  max-width: 1200px;
+  margin: 25px auto;
+}
+
+section {
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #ff6a00;
+  margin-bottom: 18px;
+}
+
+.garagem {
+  background: linear-gradient(#303030, #111);
+  border: 2px solid #444;
+  border-radius: 12px;
+  min-height: 300px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+}
+
+.carro {
+  position: relative;
+  width: 290px;
+  height: 110px;
+  margin: 30px auto;
+  transition: transform .3s;
+}
+
+.lataria {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  width: 240px;
+  height: 65px;
+  background: #c62828;
+  border-radius: 65px 80px 15px 15px;
+  border: 3px solid #111;
+}
+
+.teto {
+  position: absolute;
+  bottom: 75px;
+  left: 85px;
+  width: 120px;
+  height: 45px;
+  background: #c62828;
+  border: 3px solid #111;
+  border-radius: 55px 55px 0 0;
+}
+
+.vidro {
+  position: absolute;
+  bottom: 82px;
+  left: 96px;
+  width: 98px;
+  height: 30px;
+  background: #172a35;
+  border: 2px solid #111;
+  border-radius: 40px 40px 0 0;
+}
+
+.farol {
+  position: absolute;
+  right: 18px;
+  bottom: 53px;
+  width: 22px;
+  height: 13px;
+  background: #fff1a8;
+  border-radius: 5px;
+}
+
+.parachoque {
+  position: absolute;
+  bottom: 20px;
+  left: 10px;
+  width: 270px;
+  height: 12px;
+  background: #555;
+  border: 2px solid #111;
+}
+
+.roda {
+  position: absolute;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  background: radial-gradient(circle, #bbb 0 18%, #333 20% 45%, #080808 48%);
+  border: 5px solid #050505;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.roda.frente {
+  right: 30px;
+}
+
+.roda.tras {
+  left: 45px;
+}
+
+.rackVisual {
+  position: absolute;
+  top: 0;
+  left: 90px;
+  width: 110px;
+  height: 8px;
+  background: #aaa;
+  display: none;
+}
+
+.escadaVisual {
+  position: absolute;
+  top: -18px;
+  left: 125px;
+  width: 60px;
+  height: 20px;
+  border: 3px solid #aaa;
+  display: none;
+}
+
+.lista-carros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.carro-item {
+  background: #292929;
+  border: 2px solid #444;
+  padding: 18px 10px;
+  border-radius: 9px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.carro-item.ativo {
+  border-color: #ff6a00;
+  background: #382214;
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.controles label {
+  display: block;
+  margin-bottom: 8px;
+  color: #ff9a50;
+}
+
+.controles select {
+  width: 100%;
+  padding: 12px;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 6px;
+}
+
+.controles input {
+  margin-right: 8px;
+}
+
+#mensagem,
+#statusMissao {
+  margin-top: 15px;
+  color: #ff9a50;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  border-top: 1px solid #333;
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .carro {
+    transform: scale(.85);
+  }
+}
