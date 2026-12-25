@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Garagem BR — Carros, Estilo e Liberdade</title>
+<style>
+:root{--yellow:#ffc400;--dark:#090a0d;--panel:#15171c;--muted:#a8abb3}
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.scene{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:
+ radial-gradient(ellipse at 75% 27%,#7b4550 0,transparent 34%),
+ linear-gradient(180deg,#22263a 0%,#754c52 34%,#25232a 62%,#090a0d 100%)}
+.scene:before{content:"";position:absolute;inset:0;z-index:-2;background:
+ linear-gradient(180deg,transparent 0 45%,rgba(0,0,0,.25) 46%,#090a0d 100%),
+ repeating-linear-gradient(90deg,transparent 0 70px,rgba(255,255,255,.025) 71px 73px)}
+.city{position:absolute;right:0;top:22%;width:100%;height:38%;z-index:-1;opacity:.75;
+ background:linear-gradient(0deg,#15171c 0 18%,transparent 18%),
+ repeating-linear-gradient(90deg,#17191f 0 65px,#282a30 66px 72px,transparent 73px 105px);
+ clip-path:polygon(0 45%,8% 45%,8% 20%,16% 20%,16% 39%,23% 39%,23% 10%,31% 10%,31% 35%,40% 35%,40% 0,49% 0,49% 33%,58% 33%,58% 12%,67% 12%,67% 40%,76% 40%,76% 18%,85% 18%,85% 34%,94% 34%,94% 5%,100% 5%,100% 100%,0 100%)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4.5%;position:relative;z-index:3}
+.logo{font-weight:1000;font-style:italic;font-size:clamp(30px,5vw,58px);line-height:.85;letter-spacing:-3px;text-shadow:3px 4px 0 #000}
+.logo span{color:var(--yellow)}
+.tagline{font-size:12px;letter-spacing:2px;color:#eee;margin:10px 0 0 5px;font-weight:bold}
+.stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stat{background:#101116;border:1px solid #3a3b40;border-radius:30px;padding:10px 16px;font-weight:900;box-shadow:0 5px 15px #0007}
+.stat b{color:var(--yellow)}
+.iconbtn{border:0;background:#111319;color:white;border-radius:14px;width:44px;height:44px;font-size:21px}
+.main{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:20px 3.5% 35px;min-height:calc(100vh - 115px);align-items:center}
+.menu{display:flex;flex-direction:column;gap:9px;z-index:2}
+.menu button{display:flex;align-items:center;gap:13px;text-align:left;padding:14px 16px;border:1px solid #45464a;border-radius:13px;background:linear-gradient(110deg,#17191e,#08090c);color:#fff;font-weight:900;font-style:italic;font-size:17px;box-shadow:0 5px 12px #0008;transition:.2s}
+.menu button:hover,.menu button.active{background:var(--yellow);color:#090909;transform:translateX(5px);border-color:#ffe16a}
+.menu .ico{font-size:23px;width:28px;text-align:center}
+.menu .arrow{margin-left:auto;font-size:23px}
+.showcase{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}
+.garage-sign{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-size:clamp(18px,3vw,30px);font-weight:1000;font-style:italic;letter-spacing:2px;color:#f4e9d7;text-shadow:0 3px 5px #000}
+.garage{position:absolute;bottom:18%;left:12%;right:8%;height:43%;border:10px solid #191a1e;border-bottom:0;background:linear-gradient(180deg,#292b30,#101115);box-shadow:0 0 35px #000;z-index:-1}
+.garage:before{content:"";position:absolute;inset:12px;background:repeating-linear-gradient(90deg,transparent 0 24%,#555 24.5% 25%,transparent 25.5% 49%),linear-gradient(180deg,#17191e,#25262a)}
+.garage:after{content:"";position:absolute;top:0;left:5%;right:5%;height:8px;background:var(--yellow);box-shadow:0 0 20px var(--yellow)}
+.car-wrap{width:min(760px,100%);position:relative;margin-top:120px;filter:drop-shadow(0 25px 15px #000b)}
+.car{width:100%;height:auto;overflow:visible}
+.ground{position:absolute;bottom:12%;left:5%;width:90%;height:30px;background:#000;filter:blur(16px);border-radius:50%}
+.promo{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.promo-card{background:#090a0de8;border:1px solid #555;border-left:5px solid var(--yellow);padding:12px 16px;border-radius:10px;font-weight:900;font-style:italic}
+.promo-card strong{color:var(--yellow)}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:10}
+.modal.open{display:grid}
+.modalbox{width:min(480px,100%);background:#15171c;border:1px solid #555;border-top:5px solid var(--yellow);border-radius:18px;padding:24px;box-shadow:0 20px 70px #000}
+.modalbox h2{margin:0 0 10px;color:var(--yellow);font-style:italic}
+.modalbox p{color:#ddd;line-height:1.5}
+.modalbox button{background:var(--yellow);color:#111;border:0;border-radius:10px;padding:12px 20px;font-weight:900}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+@media(max-width:760px){
+ .topbar{align-items:flex-start;flex-direction:column;padding:18px 5%}
+ .stats{width:100%}.stat{padding:8px 11px;font-size:13px}
+ .main{grid-template-columns:1fr;padding:12px 4% 25px;gap:12px}
+ .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .menu button{padding:11px 9px;font-size:13px;gap:7px}.menu .ico{font-size:18px;width:22px}
+ .showcase{min-height:390px}.car-wrap{margin-top:90px}
+ .garage{left:4%;right:4%;bottom:20%;height:38%}
+ .promo{position:relative;flex-direction:column;align-items:stretch;margin-top:-2px}
+ .promo-card{text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="city"></div>
+  <header class="topbar">
+    <div>
+      <div class="logo">GARAGEM <span>BR</span></div>
+      <div class="tagline">CARROS • ESTILO • LIBERDADE</div>
+    </div>
+    <div class="stats">
+      <div class="stat">💵 <b id="money">R$ 12.500</b></div>
+      <div class="stat">⭐ Nível <b id="level">1</b></div>
+      <button class="iconbtn" onclick="openPanel('Conquistas','Suas conquistas aparecerão aqui conforme você jogar.')" aria-label="Conquistas">🏆</button>
+      <button class="iconbtn" onclick="openPanel('Configurações','Em breve: áudio, gráficos e controles.')" aria-label="Configurações">⚙️</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="menu" aria-label="Menu principal">
+      <button class="active" onclick="openPanel('Jogar','Prepare seu carro e entre no mundo Garagem BR. Sua aventura começa aqui!')"><span class="ico">🚘</span> JOGAR <span class="arrow">›</span></button>
+      <button onclick="openPanel('Minha garagem','Sua garagem está vazia por enquanto. Em breve você poderá guardar, montar e personalizar seus carros.')"><span class="ico">🏠</span> GARAGEM <span class="arrow">›</span></button>
+      <button onclick="openPanel('Loja','Em breve: rodas, suspensão, pinturas, sons, acessórios e muito mais.')"><span class="ico">🛒</span> LOJA <span class="arrow">›</span></button>
+      <button onclick="openPanel('Missões','Complete desafios, ganhe dinheiro e desbloqueie novas peças.')"><span class="ico">📋</span> MISSÕES <span class="arrow">›</span></button>
+      <button onclick="openPanel('Conquistas','Mostre sua evolução e desbloqueie troféus especiais.')"><span class="ico">🏆</span> CONQUISTAS <span class="arrow">›</span></button>
+      <button onclick="openPanel('Ranking','O ranking dos pilotos será liberado em uma próxima atualização.')"><span class="ico">📊</span> RANKING <span class="arrow">›</span></button>
+      <button onclick="openPanel('Sobre o jogo','Garagem BR — carros brasileiros, personalização e cultura automotiva.')"><span class="ico">ℹ️</span> SOBRE <span class="arrow">›</span></button>
+    </nav>
+
+    <section class="showcase">
+      <div class="garage"></div>
+      <div class="garage-sign">♛ GARAGEM BR</div>
+      <div class="ground"></div>
+      <div class="car-wrap">
+        <svg class="car" viewBox="0 0 900 390" role="img" aria-label="Carro hatch brasileiro vermelho rebaixado com rodas grandes">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5552"/><stop offset=".45" stop-color="#b20e20"/><stop offset="1" stop-color="#430510"/></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#263746"/><stop offset="1" stop-color="#080e16"/></linearGradient>
+            <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".65"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+          </defs>
+          <ellipse cx="460" cy="330" rx="390" ry="25" fill="#000" opacity=".65"/>
+          <path d="M90 260 L125 205 Q145 185 225 174 L330 92 Q355 72 415 72 L585 78 Q625 82 660 128 L745 190 Q785 204 815 240 L825 286 L70 286Z" fill="url(#body)" stroke="#31040a" stroke-width="8"/>
+          <path d="M250 170 L350 99 Q370 88 414 88 L470 91 L470 174Z" fill="url(#glass)" stroke="#31040a" stroke-width="8"/>
+          <path d="M490 92 L579 98 Q610 105 636 144 L655 174 L490 174Z" fill="url(#glass)" stroke="#31040a" stroke-width="8"/>
+          <path d="M480 91 L480 176" stroke="#5c1118" stroke-width="8"/>
+          <path d="M145 210 Q300 190 475 195 T785 226" fill="none" stroke="#ff9b8e" stroke-width="5" opacity=".65"/>
+          <path d="M75 252 L150 246 L147 280 L68 280Z" fill="#dff6ff" stroke="#333" stroke-width="7"/>
+          <path d="M752 229 L808 242 L812 270 L752 267Z" fill="#ffdc9a" stroke="#222" stroke-width="6"/>
+          <path d="M110 286 L820 286 L804 314 L130 314Z" fill="#11151a"/>
+          <path d="M300 205 L300 277 M485 190 L485 280 M680 202 L680 282" stroke="#500711" stroke-width="5"/>
+          <path d="M170 270 L770 270" stroke="#ff8d84" stroke-width="3" opacity=".7"/>
+          <path d="M230 178 L250 178 M600 180 L630 180" stroke="#ddd" stroke-width="5"/>
+          <g>
+            <circle cx="250" cy="294" r="73" fill="#090a0c" stroke="#34383d" stroke-width="8"/>
+            <circle cx="250" cy="294" r="48" fill="#9ba2a9" stroke="#25282c" stroke-width="8"/>
+            <circle cx="250" cy="294" r="12" fill="#252a30"/>
+            <g stroke="#30343a" stroke-width="9"><path d="M250 249V339 M205 294H295 M218 262L282 326 M282 262L218 326"/></g>
+            <circle cx="680" cy="294" r="73" fill="#090a0c" stroke="#34383d" stroke-width="8"/>
+            <circle cx="680" cy="294" r="48" fill="#9ba2a9" stroke="#25282c" stroke-width="8"/>
+            <circle cx="680" cy="294" r="12" fill="#252a30"/>
+            <g stroke="#30343a" stroke-width="9"><path d="M680 249V339 M635 294H725 M648 262L712 326 M712 262L648 326"/></g>
+          </g>
+          <path d="M100 218 Q300 185 470 191 T790 229" fill="none" stroke="url(#shine)" stroke-width="18"/>
+          <text x="460" y="250" text-anchor="middle" font-size="18" font-weight="bold" fill="#eee" opacity=".9">GARAGEM BR</text>
+        </svg>
+      </div>
+      <div class="promo">
+        <div class="promo-card">🔧 PERSONALIZE <strong>SEU CARRO!</strong></div>
+        <div class="promo-card">🏁 <strong>SONHE • DIRIJA • CONQUISTE</strong></div>
+      </div>
+    </section>
+  </main>
+  <div class="small">GARAGEM BR • Protótipo em desenvolvimento</div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closePanel()">
+  <div class="modalbox">
+    <h2 id="modalTitle">Garagem BR</h2>
+    <p id="modalText"></p>
+    <button onclick="closePanel()">CONTINUAR</button>
+  </div>
+</div>
+<script>
+function openPanel(title,message){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalText').textContent=message;
+  document.getElementById('modal').classList.add('open');
+}
+function closePanel(){document.getElementById('modal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+</script>
+</body>
+</html>
