@@ -1,1 +1,176 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="GARAGEM BR - Personalize carros clássicos brasileiros.">
+
+  <title>GARAGEM BR | Sua garagem, suas regras</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topo">
+    <div class="logo">
+      <h1>GARAGEM <span>BR</span></h1>
+      <p>SUA GARAGEM. SUAS REGRAS.</p>
+    </div>
+
+    <div class="perfil">
+      <span>NÍVEL <strong id="nivel">01</strong></span>
+      <strong>R$ <span id="creditos">5.000</span></strong>
+    </div>
+  </header>
+
+  <nav class="menu">
+    <a href="#garagem">GARAGEM</a>
+    <a href="#catalogo">CARROS</a>
+    <a href="#personalizacao">TUNING</a>
+    <a href="#missoes">MISSÕES</a>
+  </nav>
+
+  <main class="container">
+
+    <section id="garagem" class="garagem">
+      <div class="secao-titulo">
+        <span>OFICINA PARTICULAR</span>
+        <h2>MINHA GARAGEM</h2>
+        <p>Prepare sua máquina para as ruas.</p>
+      </div>
+
+      <div class="cenario">
+        <div class="placa">GARAGEM BR</div>
+
+        <div class="carro" id="carro">
+          <div class="carro-visual">
+            <div class="rack" id="rackVisual"></div>
+            <div class="teto"></div>
+            <div class="vidro"></div>
+            <div class="lataria"></div>
+            <div class="farol"></div>
+            <div class="parachoque"></div>
+            <div class="escada-visual" id="escadaVisual"></div>
+            <div class="roda roda1"></div>
+            <div class="roda roda2"></div>
+          </div>
+        </div>
+
+        <div class="chao"></div>
+      </div>
+
+      <div class="dados-carro">
+        <div>
+          <span>VEÍCULO ATUAL</span>
+          <h2 id="nomeCarro">Fiat Uno</h2>
+          <p id="descricaoCarro">Projeto personalizado</p>
+        </div>
+        <span class="categoria">NACIONAL</span>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalogo">
+      <div class="secao-titulo">
+        <span>SUA COLEÇÃO</span>
+        <h2>CATÁLOGO DE CARROS</h2>
+      </div>
+
+      <div class="lista-carros">
+        <button class="carro-item ativo" data-carro="Fiat Uno">FIAT UNO</button>
+        <button class="carro-item" data-carro="Gol Quadrado">GOL QUADRADO</button>
+        <button class="carro-item" data-carro="Chevette">CHEVETTE</button>
+        <button class="carro-item" data-carro="Opala">OPALA</button>
+        <button class="carro-item" data-carro="Saveiro">SAVEIRO</button>
+        <button class="carro-item" data-carro="Voyage">VOYAGE</button>
+      </div>
+    </section>
+
+    <section id="personalizacao" class="personalizacao">
+      <div class="secao-titulo">
+        <span>MONTE SEU PROJETO</span>
+        <h2>PERSONALIZAÇÃO</h2>
+      </div>
+
+      <div class="grupo-controle">
+        <h3>01. PINTURA</h3>
+        <label for="cor">Cor da lataria</label>
+        <select id="cor">
+          <option value="#e63946">Vermelho</option>
+          <option value="#ffffff">Branco</option>
+          <option value="#111111">Preto</option>
+          <option value="#168c45">Verde</option>
+          <option value="#f5c400">Amarelo</option>
+          <option value="#1769aa">Azul</option>
+          <option value="#999999">Prata</option>
+          <option value="#777777">Cinza</option>
+          <option value="#8b35a8">Roxo</option>
+          <option value="#f07820">Laranja</option>
+        </select>
+      </div>
+
+      <div class="grupo-controle">
+        <h3>02. SUSPENSÃO</h3>
+        <label for="suspensao">Altura do veículo</label>
+        <input type="range" id="suspensao" min="0" max="100" value="30">
+        <output id="valorSuspensao">30%</output>
+      </div>
+
+      <div class="grupo-controle">
+        <h3>03. RODAS</h3>
+        <label for="rodas">Tamanho dos rodões</label>
+        <input type="range" id="rodas" min="25" max="60" value="40">
+        <output id="valorRodas">40</output>
+      </div>
+
+      <div class="grupo-controle">
+        <h3>04. ACESSÓRIOS</h3>
+
+        <label class="opcao">
+          <input type="checkbox" id="rack" checked>
+          Rack de teto
+        </label>
+
+        <label class="opcao">
+          <input type="checkbox" id="escada" checked>
+          Escada no teto
+        </label>
+      </div>
+
+      <button id="salvar" type="button">SALVAR PROJETO</button>
+      <p id="mensagem" aria-live="polite"></p>
+    </section>
+
+    <section id="missoes" class="missoes">
+      <div class="secao-titulo">
+        <span>DESAFIOS</span>
+        <h2>MISSÕES DA GARAGEM</h2>
+      </div>
+
+      <div class="missao-card">
+        <h3>PRIMEIRO PROJETO</h3>
+        <p>Personalize seu primeiro carro e salve sua criação.</p>
+        <strong>RECOMPENSA: R$ 500</strong>
+
+        <div class="progresso">
+          <div id="barraMissao"></div>
+        </div>
+
+        <small id="statusMissao">MISSÃO NÃO CONCLUÍDA</small>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <h2>GARAGEM <span>BR</span></h2>
+    <p>A cultura automotiva brasileira em um só lugar.</p>
+    <small>© 2026 GARAGEM BR</small>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
