@@ -13,9 +13,8 @@
       <h1>GARAGEM <span>BR</span></h1>
       <p>MONTE • TUNE • ACELERE</p>
     </div>
-
     <div class="perfil">
-      <span>💰 <strong id="dinheiro">R$ 5.000</strong></span>
+      <span>💰 R$ <strong id="creditos">5.000</strong></span>
       <span>⭐ Nível <strong id="nivel">1</strong></span>
     </div>
   </header>
@@ -38,7 +37,6 @@
 
       <div class="cenario">
         <div class="placa">GARAGEM BR</div>
-
         <div class="carro" id="carro">
           <div class="carro-visual">
             <div class="rack" id="rackVisual"></div>
@@ -48,11 +46,11 @@
             <div class="lataria"></div>
             <div class="farol"></div>
             <div class="parachoque"></div>
+            <div class="placa-carro mercosul" id="placaVisual">BRA2E19</div>
             <div class="roda roda1"></div>
             <div class="roda roda2"></div>
           </div>
         </div>
-
         <div class="chao"></div>
       </div>
 
@@ -60,21 +58,76 @@
         <div>
           <span>CARRO ATUAL</span>
           <h3 id="nomeCarro">Fiat Uno</h3>
-          <p id="descricaoCarro">O guerreiro das ruas brasileiras.</p>
+          <p id="descricaoCarro">Pequeno, nervoso e cheio de estilo.</p>
         </div>
-        <span class="categoria" id="categoriaCarro">NACIONAL</span>
+        <span class="categoria">RELÍQUIA 🇧🇷</span>
       </div>
     </section>
 
     <section id="carros">
       <div class="secao-titulo">
         <span>ESCOLHA SUA MÁQUINA</span>
-        <h2>Carros</h2>
+        <h2>Carros relíquia</h2>
         <p>Clica num carro pra colocar ele na garagem.</p>
       </div>
 
       <div class="lista-carros">
         <button class="carro-item ativo" data-carro="uno">🚗<br>Fiat Uno</button>
-        <button class="carro-item" data-carro="gol">🚙<br>VW Gol</button>
+        <button class="carro-item" data-carro="gol">🚙<br>Gol Quadrado</button>
         <button class="carro-item" data-carro="palio">🚗<br>Fiat Palio</button>
-        <button class="carro-item
+        <button class="carro-item" data-carro="corsa">🚙<br>Chevrolet Corsa</button>
+        <button class="carro-item" data-carro="chevette">🏎️<br>Chevette</button>
+        <button class="carro-item" data-carro="opala">🔥<br>Chevrolet Opala</button>
+        <button class="carro-item" data-carro="saveiro">🛻<br>Saveiro</button>
+        <button class="carro-item" data-carro="voyage">🚗<br>Voyage</button>
+        <button class="carro-item" data-carro="parati">🚙<br>Parati</button>
+        <button class="carro-item" data-carro="santana">🚘<br>Santana</button>
+        <button class="carro-item" data-carro="kadett">🏎️<br>Kadett</button>
+        <button class="carro-item" data-carro="tempra">🔥<br>Fiat Tempra</button>
+        <button class="carro-item" data-carro="fusca">🐞<br>Fusca</button>
+        <button class="carro-item" data-carro="kombi">🚐<br>Kombi</button>
+        <button class="carro-item" data-carro="brasilia">🚗<br>Brasília</button>
+        <button class="carro-item" data-carro="karmann">🏎️<br>Karmann Ghia</button>
+        <button class="carro-item" data-carro="puma">🐆<br>Puma</button>
+        <button class="carro-item" data-carro="maverick">🔥<br>Maverick V8</button>
+        <button class="carro-item" data-carro="galaxie">👑<br>Galaxie</button>
+        <button class="carro-item" data-carro="dart">💀<br>Dodge Dart</button>
+        <button class="carro-item" data-carro="corcel">🐎<br>Corcel</button>
+        <button class="carro-item" data-carro="delrey">🚘<br>Del Rey</button>
+        <button class="carro-item" data-carro="monza">🚙<br>Monza</button>
+        <button class="carro-item" data-carro="escort">🏁<br>Escort XR3</button>
+      </div>
+    </section>
+
+    <section id="oficina">
+      <div class="secao-titulo">
+        <span>OFICINA</span>
+        <h2>Personalizar</h2>
+        <p>Deixa o carro do seu jeito.</p>
+      </div>
+
+      <div class="grupo-controle">
+        <h3>🎨 Cor do carro</h3>
+        <label for="cor">Escolhe a cor</label>
+        <select id="cor">
+          <option value="vermelho">Vermelho</option>
+          <option value="preto">Preto</option>
+          <option value="branco">Branco</option>
+          <option value="prata">Prata</option>
+          <option value="cinza">Cinza</option>
+          <option value="azul">Azul</option>
+          <option value="verde">Verde</option>
+          <option value="amarelo">Amarelo</option>
+          <option value="roxo">Roxo</option>
+          <option value="laranja">Laranja</option>
+        </select>
+      </div>
+
+      <div class="grupo-controle">
+        <h3>🛞 Rodas</h3>
+        <label for="rodas">Tamanho da roda</label>
+        <input type="range" id="rodas" min="30" max="60" value="40">
+        <output id="valorRodas">40</output>
+      </div>
+
+      <div class="grupo-controle
