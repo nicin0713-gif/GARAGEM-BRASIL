@@ -1,124 +1,444 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <title>GARAGEM BR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b0f">
+
+  <title>GARAGEM BR — Mundo Automotivo</title>
+
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="js/app.js" defer></script>
+
+  <style>
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .dashboard .stat-card {
+      text-align: center;
+    }
+
+    .garage-stage {
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(255,107,26,.25);
+      background:
+        radial-gradient(ellipse at 50% 80%, rgba(255,107,26,.2), transparent 45%),
+        linear-gradient(180deg, #252d38, #10141b);
+    }
+
+    .garage-stage::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff6b1a, transparent);
+    }
+
+    .garage-stage .car-placeholder {
+      font-size: clamp(90px, 20vw, 150px);
+      filter: drop-shadow(0 15px 15px #000);
+      z-index: 1;
+    }
+
+    .garage-label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: #ff914d;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .garage-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+    }
+
+    .vehicle-option {
+      text-align: center;
+      padding: 15px 10px;
+      background: #151b24;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px;
+      color: white;
+    }
+
+    .vehicle-option .vehicle-icon {
+      font-size: 38px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .vehicle-option:hover {
+      border-color: #ff6b1a;
+      background: #202936;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .feature-card {
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 15px;
+      background: linear-gradient(145deg, #1b212b, #10141b);
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .color-choice {
+      width: 35px;
+      height: 35px;
+      min-height: 35px;
+      padding: 0;
+      border: 3px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+    }
+
+    .color-choice:hover {
+      border-color: white;
+    }
+
+    .mission-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media(max-width: 550px) {
+      .dashboard {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .dashboard .stat-card {
+        padding: 12px 5px;
+      }
+
+      .dashboard .stat-card strong {
+        font-size: 25px;
+      }
+
+      .garage-stage {
+        min-height: 220px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="topbar">
-  <a class="logo" href="index.html">GARAGEM<span>BR</span></a>
-  <div class="wallet">💰 <span id="credits">1000</span></div>
+
+<header>
+  <a href="index.html" class="logo">
+    GARAGEM <span>BR</span>
+  </a>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#garagem">Garagem</a>
+    <a href="#veiculos">Carros</a>
+    <a href="#missoes">Missões</a>
+    <a href="loja.html">Loja</a>
+  </nav>
+
+  <div class="credits">
+    🪙 <span id="credits">0</span> créditos
+  </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">A CULTURA AUTOMOTIVA É AQUI</p>
-      <h1>SUA GARAGEM.<br><span>SUAS REGRAS.</span></h1>
-      <p>Monte, rebaixe e personalize as lendas das ruas brasileiras.</p>
-      <a href="#oficina" class="main-button">ENTRAR NA OFICINA</a>
-    </div>
-    <div class="hero-car">
-      <div class="car-glow"></div>
-      <div class="car-art">🏎️</div>
-      <span>ESTILO BRASILEIRO</span>
-    </div>
+
+  <!-- INÍCIO -->
+
+  <section class="hero" id="inicio">
+    <span class="eyebrow">O UNIVERSO DOS CARROS BRASILEIROS</span>
+
+    <h1>RESPEITE A<br>
+      <span class="highlight">CULTURA AUTOMOTIVA.</span>
+    </h1>
+
+    <p>
+      Construa sua garagem, personalize clássicos brasileiros,
+      equipe rodões e transforme cada carro em um projeto único.
+    </p>
+
+    <a href="#garagem" class="btn">ACESSAR MINHA GARAGEM →</a>
   </section>
 
-  <section class="stats">
-    <div><strong id="level">01</strong><span>NÍVEL</span></div>
-    <div><strong id="xp">0</strong><span>EXPERIÊNCIA</span></div>
-    <div><strong id="carsCount">1</strong><span>VEÍCULOS</span></div>
-  </section>
+  <!-- PAINEL DO JOGADOR -->
 
-  <section class="section" id="oficina">
+  <section>
     <div class="section-heading">
-      <div><p class="eyebrow">PERSONALIZAÇÃO</p><h2>Minha oficina</h2></div>
-      <span class="live-tag">● ONLINE</span>
-    </div>
-
-    <div class="garage-card">
-      <div class="car-display">
-        <span class="car-label">SEU PROJETO</span>
-        <div class="big-car" id="carDisplay">🚗</div>
-        <div class="car-name" id="carName">Gol Quadrado</div>
-        <div class="car-description">PROJETO ORIGINAL BR</div>
-      </div>
-
-      <div class="customization">
-        <h3>Escolha seu veículo</h3>
-        <div class="vehicle-list">
-          <button class="vehicle active" data-car="Gol Quadrado" data-icon="🚗">Gol Quadrado</button>
-          <button class="vehicle" data-car="Chevette" data-icon="🚘">Chevette</button>
-          <button class="vehicle" data-car="Opala" data-icon="🚙">Opala</button>
-          <button class="vehicle" data-car="Saveiro" data-icon="🛻">Saveiro</button>
-          <button class="vehicle" data-car="Uno" data-icon="🚗">Uno</button>
-          <button class="vehicle" data-car="Voyage" data-icon="🚘">Voyage</button>
-        </div>
-
-        <h3>Pintura</h3>
-        <div class="paint-list">
-          <button class="paint red" data-color="#d71920" aria-label="Vermelho"></button>
-          <button class="paint black" data-color="#171717" aria-label="Preto"></button>
-          <button class="paint white" data-color="#eeeeee" aria-label="Branco"></button>
-          <button class="paint blue" data-color="#1459a6" aria-label="Azul"></button>
-          <button class="paint green" data-color="#167447" aria-label="Verde"></button>
-          <button class="paint yellow" data-color="#e5b629" aria-label="Amarelo"></button>
-        </div>
-
-        <h3>Altura da suspensão</h3>
-        <input type="range" id="suspension" min="1" max="5" value="3">
-        <div class="range-labels"><span>BAIXA</span><span>ORIGINAL</span></div>
-
-        <h3>Tamanho das rodas</h3>
-        <input type="range" id="wheels" min="14" max="22" value="17">
-        <div class="range-labels"><span>ARO 14</span><span id="wheelSize">ARO 17</span><span>ARO 22</span></div>
-
-        <button class="main-button save-car" id="saveCar">SALVAR PROJETO</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-heading">
-      <div><p class="eyebrow">EVOLUA NA CENA</p><h2>Missões</h2></div>
-    </div>
-    <div class="mission-card">
       <div>
-        <strong>🏁 Primeiro projeto</strong>
-        <p>Personalize seu primeiro carro.</p>
-        <span>RECOMPENSA: 500 CRÉDITOS</span>
+        <span class="eyebrow">CENTRAL DO PILOTO</span>
+        <h2>MEU DESEMPENHO</h2>
       </div>
-      <button id="missionButton">CONCLUIR</button>
+    </div>
+
+    <div class="dashboard">
+      <div class="stat-card">
+        <span>NÍVEL</span>
+        <strong id="level">1</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>EXPERIÊNCIA</span>
+        <strong id="xp">0 XP</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>VEÍCULOS</span>
+        <strong id="carsCount">1</strong>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <!-- GARAGEM PRINCIPAL -->
+
+  <section id="garagem">
     <div class="section-heading">
-      <div><p class="eyebrow">EXPANDA SUA COLEÇÃO</p><h2>Mercado da garagem</h2></div>
+      <div>
+        <span class="eyebrow">SEU ESPAÇO, SUAS REGRAS</span>
+        <h2>MINHA GARAGEM</h2>
+      </div>
+      <span class="badge">OFICINA BR</span>
     </div>
-    <div class="market-grid">
-      <a class="market-card" href="loja.html">
-        <span>🛞</span><h3>Loja de peças</h3>
-        <p>Rodas, suspensão e acessórios.</p><strong>ACESSAR →</strong>
-      </a>
-      <a class="market-card" href="loja.html">
-        <span>🚘</span><h3>Carros especiais</h3>
-        <p>Encontre sua próxima lenda.</p><strong>ACESSAR →</strong>
-      </a>
+
+    <div class="panel">
+
+      <div class="garage-stage" id="carDisplay">
+        <span class="garage-label">VEÍCULO SELECIONADO</span>
+        <div class="car-placeholder">🚗</div>
+      </div>
+
+      <div class="garage-bottom">
+        <div>
+          <span class="eyebrow">PROJETO ATUAL</span>
+          <h2 id="carName">Meu primeiro carro</h2>
+          <p>Personalize sua máquina e deixe sua marca.</p>
+        </div>
+
+        <button class="btn" id="saveCar">
+          SALVAR PROJETO
+        </button>
+      </div>
+
     </div>
   </section>
+
+  <!-- CATÁLOGO -->
+
+  <section id="veiculos">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">CLÁSSICOS E LENDAS</span>
+        <h2>ESCOLHA SUA MÁQUINA</h2>
+      </div>
+    </div>
+
+    <div class="vehicle-grid" id="colecao">
+
+      <button class="vehicle-option vehicle" data-car="Gol Quadrado">
+        <span class="vehicle-icon">🚗</span>
+        <strong>GOL QUADRADO</strong>
+        <p>O clássico das ruas</p>
+      </button>
+
+      <button class="vehicle-option vehicle" data-car="Chevette">
+        <span class="vehicle-icon">🚙</span>
+        <strong>CHEVETTE</strong>
+        <p>Estilo raiz</p>
+      </button>
+
+      <button class="vehicle-option vehicle" data-car="Opala">
+        <span class="vehicle-icon">🚘</span>
+        <strong>OPALA</strong>
+        <p>Muscle nacional</p>
+      </button>
+
+      <button class="vehicle-option vehicle" data-car="Saveiro">
+        <span class="vehicle-icon">🛻</span>
+        <strong>SAVEIRO</strong>
+        <p>Projeto de respeito</p>
+      </button>
+
+      <button class="vehicle-option vehicle" data-car="Uno">
+        <span class="vehicle-icon">🚗</span>
+        <strong>UNO</strong>
+        <p>Ícone brasileiro</p>
+      </button>
+
+      <button class="vehicle-option vehicle" data-car="Voyage">
+        <span class="vehicle-icon">🚘</span>
+        <strong>VOYAGE</strong>
+        <p>Clássico nacional</p>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- PERSONALIZAÇÃO -->
+
+  <section id="personalizacao">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">MONTE SEU PROJETO</span>
+        <h2>PERSONALIZAÇÃO</h2>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>PINTURA</h3>
+        <p>Escolha a cor da carroceria.</p>
+
+        <div class="color-options">
+          <button class="color-choice paint" data-color="#e32636" style="background:#e32636" aria-label="Vermelho"></button>
+          <button class="color-choice paint" data-color="#f4f4f4" style="background:#f4f4f4" aria-label="Branco"></button>
+          <button class="color-choice paint" data-color="#111111" style="background:#111111" aria-label="Preto"></button>
+          <button class="color-choice paint" data-color="#1565c0" style="background:#1565c0" aria-label="Azul"></button>
+          <button class="color-choice paint" data-color="#ffd600" style="background:#ffd600" aria-label="Amarelo"></button>
+          <button class="color-choice paint" data-color="#168447" style="background:#168447" aria-label="Verde"></button>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📉</div>
+        <h3>SUSPENSÃO</h3>
+        <p>Regule a altura do seu veículo.</p>
+
+        <label for="suspension">Altura da suspensão</label>
+        <input type="range" id="suspension" min="0" max="100" value="50">
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚙️</div>
+        <h3>RODAS</h3>
+        <p>Escolha o estilo que combina com seu projeto.</p>
+
+        <label for="wheels">Modelo das rodas</label>
+        <select id="wheels">
+          <option value="Original">Original</option>
+          <option value="Esportiva">Esportiva</option>
+          <option value="BBS">BBS</option>
+          <option value="Orbitais">Orbitais</option>
+          <option value="Rodão">Rodão</option>
+        </select>
+
+        <label for="wheelSize">Aro</label>
+        <input type="range" id="wheelSize" min="13" max="20" value="17">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MISSÕES -->
+
+  <section id="missoes">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">DESAFIOS E RECOMPENSAS</span>
+        <h2>MISSÕES DA GARAGEM</h2>
+      </div>
+    </div>
+
+    <div class="mission-card">
+      <span class="badge success">MISSÃO INICIAL</span>
+
+      <h3>PRIMEIRO PROJETO</h3>
+
+      <p>
+        Comece sua jornada, escolha seu carro e prepare
+        sua primeira personalização.
+      </p>
+
+      <div class="price">🪙 RECOMPENSA: 500 CRÉDITOS</div>
+
+      <br>
+
+      <button class="btn" id="missionButton">
+        RESGATAR RECOMPENSA
+      </button>
+    </div>
+  </section>
+
+  <!-- LOJA -->
+
+  <section id="loja">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">EQUIPE SUA MÁQUINA</span>
+        <h2>LOJA GARAGEM BR</h2>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🏁</div>
+      <h3>SEU PRÓXIMO UPGRADE COMEÇA AQUI</h3>
+
+      <p>
+        Descubra novos veículos, acessórios e peças
+        para transformar sua garagem.
+      </p>
+
+      <a href="loja.html" class="btn">ENTRAR NA LOJA →</a>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="logo">GARAGEM<span>BR</span></div>
-  <p>Feito para quem vive a cultura automotiva brasileira.</p>
-  <small>GARAGEM BR © 2026</small>
+  <h2>GARAGEM <span class="highlight">BR</span></h2>
+  <p>Uma paixão. Mil projetos. Uma cultura.</p>
+  <p>© 2026 GARAGEM BR — Todos os direitos reservados.</p>
 </footer>
-<script src="js/app.js"></script>
+
 </body>
 </html>
