@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja | GARAGEM BR</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">GARAGEM<span>BR</span></a>
+  <div class="wallet">💰 <span id="credits">1000</span></div>
+</header>
+
+<main class="section">
+  <a class="back-link" href="index.html">← VOLTAR À GARAGEM</a>
+  <p class="eyebrow">MERCADO AUTOMOTIVO</p>
+  <h1>LOJA <span>DA GARAGEM</span></h1>
+  <p>Equipe seu projeto com peças e acessórios.</p>
+
+  <h2 class="shop-heading">Peças e acessórios</h2>
+  <div class="shop-grid" id="partsShop"></div>
+
+  <h2 class="shop-heading">Veículos</h2>
+  <div class="shop-grid" id="carsShop"></div>
+
+  <h2 class="shop-heading">Coleção premium</h2>
+  <div class="premium-notice">
+    <h3>⭐ Itens exclusivos</h3>
+    <p>Esta área é demonstrativa. Compras com dinheiro real serão ativadas somente após a integração de pagamentos seguros.</p>
+    <button disabled>EM BREVE</button>
+  </div>
+</main>
+
+<footer>
+  <div class="logo">GARAGEM<span>BR</span></div>
+  <small>GARAGEM BR © 2026</small>
+</footer>
+<script src="js/store.js"></script>
+</body>
+</html>
