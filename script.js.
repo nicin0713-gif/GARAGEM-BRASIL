@@ -26,7 +26,20 @@ const carros = {
 };
 
 let carroAtual = "uno";
-let creditos = 1000;
+let creditos = Number(localStorage.getItem("creditosGaragemBR")) || 5000;
+
+function mensagem(texto) {
+  const elemento = document.getElementById("mensagem");
+  if (elemento) elemento.textContent = texto;
+}
+
+function atualizarCreditos() {
+  const elementoCreditos = document.getElementById("creditos");
+  if (elementoCreditos) {
+    elementoCreditos.textContent = creditos.toLocaleString("pt-BR");
+  }
+  localStorage.setItem("creditosGaragemBR", creditos);
+}
 
 const selecionar = (id) => {
   if (!carros[id]) return;
@@ -40,10 +53,7 @@ const selecionar = (id) => {
   if (descricao) descricao.textContent = carros[id].descricao;
 
   document.querySelectorAll(".carro-item").forEach(item => {
-    item.classList.toggle(
-      "ativo",
-      item.dataset.carro === id
-    );
+    item.classList.toggle("ativo", item.dataset.carro === id);
   });
 
   mensagem("Você escolheu " + carros[id].nome);
@@ -84,25 +94,34 @@ if (seletorCor) {
 
 // ALTURA DA SUSPENSÃO
 const suspensao = document.getElementById("suspensao");
+const valorSuspensao = document.getElementById("valorSuspensao");
 
 if (suspensao) {
   suspensao.addEventListener("input", () => {
     const carro = document.querySelector(".carro");
 
+    if (valorSuspensao) {
+      valorSuspensao.textContent = suspensao.value + "%";
+    }
+
     if (carro) {
       carro.style.transform =
-        `translateY(${Number(suspensao.value)}px)`;
+        `translateY(${Number(suspensao.value) * 0.3}px)`;
     }
   });
 }
 
-// MODELO DE RODAS
+// TAMANHO DAS RODAS
 const rodas = document.getElementById("rodas");
+const valorRodas = document.getElementById("valorRodas");
 
 if (rodas) {
-  rodas.addEventListener("change", () => {
+  rodas.addEventListener("input", () => {
+    if (valorRodas) valorRodas.textContent = rodas.value;
+
     document.querySelectorAll(".roda").forEach(roda => {
-      roda.style.background = rodas.value;
+      roda.style.width = rodas.value + "px";
+      roda.style.height = rodas.value + "px";
     });
   });
 }
@@ -127,12 +146,19 @@ if (escada && escadaVisual) {
   });
 }
 
-// MENSAGENS
-function mensagem(texto) {
-  const elemento = document.getElementById("mensagem");
+// MISSÕES
+const barraMissao = document.getElementById("barraMissao");
+const statusMissao = document.getElementById("statusMissao");
 
-  if (elemento) {
-    elemento.textContent = texto;
+let missaoConcluida =
+  localStorage.getItem("missaoInicial") === "sim";
+
+function atualizarMissao() {
+  if (missaoConcluida) {
+    if (barraMissao) barraMissao.style.width = "100%";
+    if (statusMissao) {
+      statusMissao.textContent = "Missão inicial concluída!";
+    }
   }
 }
 
@@ -143,71 +169,26 @@ if (salvar) {
   salvar.addEventListener("click", () => {
     const projeto = {
       carro: carroAtual,
-      cor: seletorCor?.value || "vermelho",
-      suspensao: suspensao?.value || 0,
-      rodas: rodas?.value || "",
+      cor: seletorCor?.value || "#e63946",
+      suspensao: suspensao?.value || 30,
+      rodas: rodas?.value || 40,
       rack: rack?.checked || false,
       escada: escada?.checked || false
     };
 
-    localStorage.setItem(
-      "garagemBR",
-      JSON.stringify(projeto)
-    );
+    localStorage.setItem("garagemBR", JSON.stringify(projeto));
 
-    mensagem("Projeto salvo na sua garagem!");
-  });
-}
-
-// MISSÕES
-const barraMissao = document.getElementById("barraMissao");
-const statusMissao = document.getElementById("statusMissao");
-
-let missaoConcluida =
-  localStorage.getItem("missaoInicial") === "sim";
-
-if (missaoConcluida) {
-  if (barraMissao) barraMissao.style.width = "100%";
-  if (statusMissao) {
-    statusMissao.textContent = "Missão inicial concluída!";
-  }
-}
-
-const concluirMissao = document.getElementById("concluirMissao");
-
-if (concluirMissao) {
-  concluirMissao.addEventListener("click", () => {
-    if (missaoConcluida) {
-      mensagem("Você já concluiu essa missão!");
-      return;
+    if (!missaoConcluida) {
+      missaoConcluida = true;
+      creditos += 500;
+      localStorage.setItem("missaoInicial", "sim");
+      atualizarCreditos();
+      atualizarMissao();
+      mensagem("Projeto salvo! Missão concluída: +R$ 500");
+    } else {
+      mensagem("Projeto salvo na sua garagem!");
     }
-
-    missaoConcluida = true;
-    creditos += 500;
-
-    localStorage.setItem("missaoInicial", "sim");
-    localStorage.setItem("creditosGaragemBR", creditos);
-
-    if (barraMissao) barraMissao.style.width = "100%";
-    if (statusMissao) {
-      statusMissao.textContent = "Missão concluída! +500 créditos";
-    }
-
-    mensagem("Parabéns! Você ganhou 500 créditos!");
   });
-}
-
-// RECUPERAR CRÉDITOS
-const creditosSalvos = localStorage.getItem("creditosGaragemBR");
-
-if (creditosSalvos !== null) {
-  creditos = Number(creditosSalvos);
-}
-
-const elementoCreditos = document.getElementById("creditos");
-
-if (elementoCreditos) {
-  elementoCreditos.textContent = creditos;
 }
 
 // CARREGAR PROJETO SALVO
@@ -229,6 +210,11 @@ if (projetoSalvo) {
       suspensao.dispatchEvent(new Event("input"));
     }
 
+    if (projeto.rodas !== undefined && rodas) {
+      rodas.value = projeto.rodas;
+      rodas.dispatchEvent(new Event("input"));
+    }
+
     if (projeto.rack !== undefined && rack) {
       rack.checked = projeto.rack;
       rack.dispatchEvent(new Event("change"));
@@ -242,5 +228,8 @@ if (projetoSalvo) {
     console.error("Erro ao carregar projeto:", erro);
   }
 }
+
+atualizarCreditos();
+atualizarMissao();
 
 console.log("GARAGEM BR carregada!");
