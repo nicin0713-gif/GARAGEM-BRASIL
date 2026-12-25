@@ -1,0 +1,359 @@
+/* GARAGEM BR — identidade visual */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #090b0f;
+  --panel: #12161d;
+  --panel-2: #191f28;
+  --panel-3: #202936;
+  --text: #f4f6f8;
+  --muted: #9aa5b2;
+  --orange: #ff6b1a;
+  --orange-light: #ff914d;
+  --line: rgba(255,255,255,.09);
+  --green: #39d98a;
+  --red: #ff5353;
+  --radius: 16px;
+  --shadow: 0 14px 40px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(255,107,26,.12), transparent 34%),
+    linear-gradient(180deg, #0c0f14 0%, var(--bg) 55%, #07080b 100%);
+  font-family: Inter, Arial, sans-serif;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* Cabeçalho e navegação */
+header, .header, .topbar, nav {
+  position: relative;
+  z-index: 5;
+}
+header, .header, .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px clamp(16px, 4vw, 48px);
+  background: rgba(10,12,16,.88);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+.logo, .brand, .site-logo {
+  color: var(--text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.logo span, .brand span, .site-logo span { color: var(--orange); }
+nav, .nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+nav a, .nav-links a {
+  padding: 9px 13px;
+  color: var(--muted);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+nav a:hover, .nav-links a:hover, nav a.active {
+  color: #fff;
+  background: rgba(255,107,26,.13);
+}
+
+/* Estrutura geral */
+main, .container, .page, .content {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+main, .page { padding: 30px 0 60px; }
+section { margin: 0 0 28px; }
+h1, h2, h3, h4 {
+  margin: 0 0 12px;
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+h1 { font-size: clamp(38px, 7vw, 68px); letter-spacing: .5px; }
+h2 { font-size: clamp(27px, 4vw, 38px); }
+h3 { font-size: 23px; }
+p { color: var(--muted); line-height: 1.65; }
+.eyebrow, .tag, .section-tag {
+  color: var(--orange-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.subtitle, .description { color: var(--muted); }
+
+/* Destaque principal */
+.hero, .hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(25px, 5vw, 58px);
+  border: 1px solid rgba(255,107,26,.25);
+  border-radius: 22px;
+  background:
+    linear-gradient(100deg, rgba(8,10,14,.97) 10%, rgba(18,22,29,.88) 65%, rgba(255,107,26,.13)),
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.018) 18px 19px);
+  box-shadow: var(--shadow);
+}
+.hero::after, .hero-section::after {
+  content: 'GB';
+  position: absolute;
+  right: 3%;
+  bottom: -30%;
+  color: rgba(255,255,255,.035);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(150px, 30vw, 330px);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+.hero > *, .hero-section > * { position: relative; z-index: 1; }
+.hero p, .hero-section p { max-width: 620px; }
+.hero strong, .highlight { color: var(--orange); }
+
+/* Cartões, garagem e veículos */
+.grid, .cars-grid, .parts-grid, .shop-grid, .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+}
+.card, .car-card, .part-card, .shop-card, .stat-card, .panel {
+  min-width: 0;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(27,33,43,.98), rgba(16,20,27,.98));
+  box-shadow: 0 8px 25px rgba(0,0,0,.18);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.card:hover, .car-card:hover, .part-card:hover, .shop-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,107,26,.48);
+  box-shadow: var(--shadow);
+}
+.car-card img, .part-card img, .shop-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: contain;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #252d38, #11151c);
+}
+.car-card h3, .part-card h3, .shop-card h3 { margin-bottom: 6px; }
+.car-card p, .part-card p, .shop-card p { margin: 5px 0 12px; font-size: 13px; }
+.card.selected, .car-card.selected, .selected {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 1px rgba(255,107,26,.2), 0 10px 30px rgba(255,107,26,.09);
+}
+.car-preview, .garage-preview, .vehicle-preview {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 50% 75%, rgba(255,107,26,.13), transparent 45%),
+    linear-gradient(145deg, #202936, #10141b);
+}
+.car-preview img, .garage-preview img, .vehicle-preview img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+}
+
+/* Botões */
+button, .btn, .button, .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 11px 17px;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--orange);
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+button:hover, .btn:hover, .button:hover, .cta:hover {
+  transform: translateY(-1px);
+  background: var(--orange-light);
+  box-shadow: 0 8px 22px rgba(255,107,26,.2);
+}
+button:disabled, .btn:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  transform: none;
+  box-shadow: none;
+}
+.btn-secondary, .button-secondary, .secondary {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--panel-3);
+}
+.btn-secondary:hover, .button-secondary:hover, .secondary:hover { background: #303b4a; }
+.btn-outline, .outline {
+  color: var(--orange-light);
+  border-color: rgba(255,107,26,.5);
+  background: transparent;
+}
+.btn-outline:hover, .outline:hover { color: #fff; background: rgba(255,107,26,.13); }
+.btn-danger { background: #a83232; }
+
+/* Moedas, experiência e estatísticas */
+.coins, .credits, .money {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  color: #ffd18a;
+  border: 1px solid rgba(255,190,90,.2);
+  border-radius: 999px;
+  background: rgba(255,190,90,.08);
+  font-size: 13px;
+  font-weight: 800;
+}
+.stat-card strong, .stat-value {
+  display: block;
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+}
+.stat-card span { color: var(--muted); font-size: 12px; }
+progress, .progress {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: #303844;
+  accent-color: var(--orange);
+}
+progress::-webkit-progress-bar { background: #303844; border-radius: 99px; }
+progress::-webkit-progress-value { background: var(--orange); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--orange); border-radius: 99px; }
+
+/* Loja e itens */
+.price, .item-price {
+  color: #ffd18a;
+  font-size: 17px;
+  font-weight: 800;
+}
+.badge, .pill, .label {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  color: var(--orange-light);
+  border: 1px solid rgba(255,107,26,.25);
+  border-radius: 999px;
+  background: rgba(255,107,26,.1);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+.badge.success, .success { color: var(--green); }
+.badge.premium, .premium { color: #e6c2ff; border-color: rgba(190,130,255,.3); background: rgba(190,130,255,.1); }
+
+/* Controles de personalização */
+.controls, .customization, .options {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: #d9dee5;
+  font-size: 12px;
+  font-weight: 700;
+}
+input, select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  background: #0d1117;
+}
+input:focus, select:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,107,26,.12);
+}
+input[type="color"] { min-height: 46px; padding: 4px; }
+input[type="range"] { padding: 0; accent-color: var(--orange); }
+input[type="checkbox"] { width: auto; min-height: auto; accent-color: var(--orange); }
+
+/* Missões e avisos */
+.mission, .mission-card {
+  padding: 17px;
+  border: 1px solid rgba(57,217,138,.2);
+  border-radius: 13px;
+  background: rgba(57,217,138,.055);
+}
+.notice, .alert {
+  padding: 13px 15px;
+  color: #ffd18a;
+  border: 1px solid rgba(255,190,90,.2);
+  border-radius: 10px;
+  background: rgba(255,190,90,.07);
+  font-size: 13px;
+}
+.error { color: #ff9292; }
+hr { height: 1px; margin: 22px 0; border: 0; background: var(--line); }
+
+/* Rodapé */
+footer, .footer {
+  padding: 28px 16px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Telas pequenas */
+@media (max-width: 650px) {
+  header, .header, .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 16px;
+  }
+  nav, .nav-links { width: 100%; gap: 5px; }
+  nav a, .nav-links a { padding: 8px 10px; font-size: 12px; }
+  main, .container, .page, .content { width: min(100% - 24px, 1180px); }
+  main, .page { padding-top: 20px; }
+  .hero, .hero-section { padding: 25px 20px; }
+  .car-preview, .garage-preview, .vehicle-preview { min-height: 175px; }
+  .car-card img, .part-card img, .shop-card img { height: 125px; }
+  button, .btn, .button, .cta { min-height: 40px; padding: 10px 13px; }
+}
