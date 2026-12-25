@@ -1,28 +1,28 @@
 const carros = {
-  uno: {
-    nome: "Fiat Uno",
-    descricao: "Pequeno, nervoso e cheio de estilo."
-  },
-  gol: {
-    nome: "Gol Quadrado",
-    descricao: "Um clássico da cultura automotiva brasileira."
-  },
-  chevette: {
-    nome: "Chevette",
-    descricao: "Tração traseira e personalidade."
-  },
-  opala: {
-    nome: "Chevrolet Opala",
-    descricao: "Um ícone das ruas brasileiras."
-  },
-  saveiro: {
-    nome: "Saveiro",
-    descricao: "Picape preparada para chamar atenção."
-  },
-  voyage: {
-    nome: "Voyage",
-    descricao: "Estilo clássico com muita personalidade."
-  }
+  uno: { nome: "Fiat Uno", descricao: "Pequeno, nervoso e cheio de estilo." },
+  gol: { nome: "Gol Quadrado", descricao: "Um clássico da cultura automotiva brasileira." },
+  palio: { nome: "Fiat Palio", descricao: "Chegou em 96 e virou febre nas ruas." },
+  corsa: { nome: "Chevrolet Corsa", descricao: "O queridinho dos anos 90, econômico e esperto." },
+  chevette: { nome: "Chevette", descricao: "Tração traseira e personalidade." },
+  opala: { nome: "Chevrolet Opala", descricao: "Um ícone das ruas brasileiras." },
+  saveiro: { nome: "Saveiro", descricao: "Picape preparada para chamar atenção." },
+  voyage: { nome: "Voyage", descricao: "Estilo clássico com muita personalidade." },
+  parati: { nome: "Parati", descricao: "A perua do Gol, espaço e estilo de sobra." },
+  santana: { nome: "Santana", descricao: "Conforto de carro grande nos anos 90." },
+  kadett: { nome: "Kadett", descricao: "Esportivo, baixo e com presença." },
+  tempra: { nome: "Fiat Tempra", descricao: "Luxo e motor forte pra época." },
+  fusca: { nome: "Fusca", descricao: "O carro mais amado do Brasil." },
+  kombi: { nome: "Kombi", descricao: "Relíquia que carregou o Brasil inteiro." },
+  brasilia: { nome: "Brasília", descricao: "Espaçosa, valente e cheia de história." },
+  karmann: { nome: "Karmann Ghia", descricao: "Beleza rara, sonho de colecionador." },
+  puma: { nome: "Puma", descricao: "Esportivo brasileiro de fibra, lenda pura." },
+  maverick: { nome: "Maverick V8", descricao: "Ronco de V8 que treme a rua." },
+  galaxie: { nome: "Galaxie", descricao: "O rei do asfalto, luxo dos anos 70." },
+  dart: { nome: "Dodge Dart", descricao: "Muscle car brasileiro, respeito total." },
+  corcel: { nome: "Corcel", descricao: "Econômico e guerreiro das estradas." },
+  delrey: { nome: "Del Rey", descricao: "Conforto e classe dos anos 80." },
+  monza: { nome: "Monza", descricao: "O sedã mais vendido dos anos 80." },
+  escort: { nome: "Escort XR3", descricao: "O esportivo dos sonhos da juventude." }
 };
 
 let carroAtual = "uno";
@@ -34,91 +34,62 @@ function mensagem(texto) {
 }
 
 function atualizarCreditos() {
-  const elementoCreditos = document.getElementById("creditos");
-  if (elementoCreditos) {
-    elementoCreditos.textContent = creditos.toLocaleString("pt-BR");
-  }
+  const elemento = document.getElementById("creditos");
+  if (elemento) elemento.textContent = creditos.toLocaleString("pt-BR");
   localStorage.setItem("creditosGaragemBR", creditos);
 }
 
 const selecionar = (id) => {
   if (!carros[id]) return;
-
   carroAtual = id;
-
   const nome = document.getElementById("nomeCarro");
   const descricao = document.getElementById("descricaoCarro");
-
   if (nome) nome.textContent = carros[id].nome;
   if (descricao) descricao.textContent = carros[id].descricao;
-
   document.querySelectorAll(".carro-item").forEach(item => {
     item.classList.toggle("ativo", item.dataset.carro === id);
   });
-
   mensagem("Você escolheu " + carros[id].nome);
 };
 
 document.querySelectorAll(".carro-item").forEach(item => {
-  item.addEventListener("click", () => {
-    selecionar(item.dataset.carro);
-  });
+  item.addEventListener("click", () => selecionar(item.dataset.carro));
 });
 
 // CORES DA LATARIA
 const cores = {
-  vermelho: "#c62828",
-  preto: "#111111",
-  branco: "#eeeeee",
-  prata: "#aaaeb5",
-  cinza: "#555555",
-  azul: "#0756a5",
-  verde: "#16843b",
-  amarelo: "#ffd400",
-  roxo: "#7136a8",
-  laranja: "#ff6a00"
+  vermelho: "#c62828", preto: "#111111", branco: "#eeeeee",
+  prata: "#aaaeb5", cinza: "#555555", azul: "#0756a5",
+  verde: "#16843b", amarelo: "#ffd400", roxo: "#7136a8", laranja: "#ff6a00"
 };
-
 const seletorCor = document.getElementById("cor");
-
 if (seletorCor) {
   seletorCor.addEventListener("change", () => {
     const cor = cores[seletorCor.value] || seletorCor.value;
     const lataria = document.querySelector(".lataria");
     const teto = document.querySelector(".teto");
-
     if (lataria) lataria.style.background = cor;
     if (teto) teto.style.background = cor;
   });
 }
 
-// ALTURA DA SUSPENSÃO
+// SUSPENSÃO
 const suspensao = document.getElementById("suspensao");
 const valorSuspensao = document.getElementById("valorSuspensao");
-
 if (suspensao) {
   suspensao.addEventListener("input", () => {
     const carro = document.querySelector(".carro");
-
-    if (valorSuspensao) {
-      valorSuspensao.textContent = suspensao.value + "%";
-    }
-
-    if (carro) {
-      carro.style.transform =
-        `translateY(${Number(suspensao.value) * 0.3}px)`;
-    }
+    if (valorSuspensao) valorSuspensao.textContent = suspensao.value + "%";
+    if (carro) carro.style.transform = `translateY(${Number(suspensao.value) * 0.3}px)`;
   });
 }
 
-// TAMANHO DAS RODAS
+// RODAS
 const rodas = document.getElementById("rodas");
 const valorRodas = document.getElementById("valorRodas");
-
 if (rodas) {
   rodas.addEventListener("input", () => {
     if (valorRodas) valorRodas.textContent = rodas.value;
-
     document.querySelectorAll(".roda").forEach(roda => {
       roda.style.width = rodas.value + "px";
       roda.style.height = rodas.value + "px";
@@ -126,58 +97,60 @@ if (rodas) {
   });
 }
 
-// RACK NO TETO
+// RACK E ESCADA
 const rack = document.getElementById("rack");
 const rackVisual = document.getElementById("rackVisual");
-
 if (rack && rackVisual) {
   rack.addEventListener("change", () => {
     rackVisual.style.display = rack.checked ? "block" : "none";
   });
 }
-
-// ESCADA NO TETO
 const escada = document.getElementById("escada");
 const escadaVisual = document.getElementById("escadaVisual");
-
 if (escada && escadaVisual) {
   escada.addEventListener("change", () => {
     escadaVisual.style.display = escada.checked ? "block" : "none";
   });
 }
 
-// MISSÕES
+// PLACA
+const tipoPlaca = document.getElementById("tipoPlaca");
+const textoPlaca = document.getElementById("textoPlaca");
+const placaVisual = document.getElementById("placaVisual");
+function atualizarPlaca() {
+  if (!placaVisual) return;
+  placaVisual.className = "placa-carro " + (tipoPlaca?.value || "mercosul");
+  placaVisual.textContent = (textoPlaca?.value || "BRA2E19").toUpperCase();
+}
+if (tipoPlaca) tipoPlaca.addEventListener("change", atualizarPlaca);
+if (textoPlaca) textoPlaca.addEventListener("input", atualizarPlaca);
+
+// MISSÃO
 const barraMissao = document.getElementById("barraMissao");
 const statusMissao = document.getElementById("statusMissao");
-
-let missaoConcluida =
-  localStorage.getItem("missaoInicial") === "sim";
-
+let missaoConcluida = localStorage.getItem("missaoInicial") === "sim";
 function atualizarMissao() {
   if (missaoConcluida) {
     if (barraMissao) barraMissao.style.width = "100%";
-    if (statusMissao) {
-      statusMissao.textContent = "Missão inicial concluída!";
-    }
+    if (statusMissao) statusMissao.textContent = "Missão inicial concluída!";
   }
 }
 
-// SALVAR PERSONALIZAÇÃO
+// SALVAR
 const salvar = document.getElementById("salvar");
-
 if (salvar) {
   salvar.addEventListener("click", () => {
     const projeto = {
       carro: carroAtual,
-      cor: seletorCor?.value || "#e63946",
+      cor: seletorCor?.value || "vermelho",
       suspensao: suspensao?.value || 30,
       rodas: rodas?.value || 40,
       rack: rack?.checked || false,
-      escada: escada?.checked || false
+      escada: escada?.checked || false,
+      tipoPlaca: tipoPlaca?.value || "mercosul",
+      textoPlaca: textoPlaca?.value || "BRA2E19"
     };
-
     localStorage.setItem("garagemBR", JSON.stringify(projeto));
-
     if (!missaoConcluida) {
       missaoConcluida = true;
       creditos += 500;
@@ -191,39 +164,19 @@ if (salvar) {
   });
 }
 
-// CARREGAR PROJETO SALVO
+// CARREGAR SALVO
 const projetoSalvo = localStorage.getItem("garagemBR");
-
 if (projetoSalvo) {
   try {
     const projeto = JSON.parse(projetoSalvo);
-
     if (projeto.carro) selecionar(projeto.carro);
-
-    if (projeto.cor && seletorCor) {
-      seletorCor.value = projeto.cor;
-      seletorCor.dispatchEvent(new Event("change"));
-    }
-
-    if (projeto.suspensao !== undefined && suspensao) {
-      suspensao.value = projeto.suspensao;
-      suspensao.dispatchEvent(new Event("input"));
-    }
-
-    if (projeto.rodas !== undefined && rodas) {
-      rodas.value = projeto.rodas;
-      rodas.dispatchEvent(new Event("input"));
-    }
-
-    if (projeto.rack !== undefined && rack) {
-      rack.checked = projeto.rack;
-      rack.dispatchEvent(new Event("change"));
-    }
-
-    if (projeto.escada !== undefined && escada) {
-      escada.checked = projeto.escada;
-      escada.dispatchEvent(new Event("change"));
-    }
+    if (projeto.cor && seletorCor) { seletorCor.value = projeto.cor; seletorCor.dispatchEvent(new Event("change")); }
+    if (projeto.suspensao !== undefined && suspensao) { suspensao.value = projeto.suspensao; suspensao.dispatchEvent(new Event("input")); }
+    if (projeto.rodas !== undefined && rodas) { rodas.value = projeto.rodas; rodas.dispatchEvent(new Event("input")); }
+    if (projeto.rack !== undefined && rack) { rack.checked = projeto.rack; rack.dispatchEvent(new Event("change")); }
+    if (projeto.escada !== undefined && escada) { escada.checked = projeto.escada; escada.dispatchEvent(new Event("change")); }
+    if (projeto.tipoPlaca && tipoPlaca) tipoPlaca.value = projeto.tipoPlaca;
+    if (projeto.textoPlaca && textoPlaca) textoPlaca.value = projeto.textoPlaca;
   } catch (erro) {
     console.error("Erro ao carregar projeto:", erro);
   }
@@ -231,5 +184,5 @@ if (projetoSalvo) {
 
 atualizarCreditos();
 atualizarMissao();
-
+atualizarPlaca();
 console.log("GARAGEM BR carregada!");
