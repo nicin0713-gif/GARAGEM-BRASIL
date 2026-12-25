@@ -1,0 +1,246 @@
+const carros = {
+  uno: {
+    nome: "Fiat Uno",
+    descricao: "Pequeno, nervoso e cheio de estilo."
+  },
+  gol: {
+    nome: "Gol Quadrado",
+    descricao: "Um clássico da cultura automotiva brasileira."
+  },
+  chevette: {
+    nome: "Chevette",
+    descricao: "Tração traseira e personalidade."
+  },
+  opala: {
+    nome: "Chevrolet Opala",
+    descricao: "Um ícone das ruas brasileiras."
+  },
+  saveiro: {
+    nome: "Saveiro",
+    descricao: "Picape preparada para chamar atenção."
+  },
+  voyage: {
+    nome: "Voyage",
+    descricao: "Estilo clássico com muita personalidade."
+  }
+};
+
+let carroAtual = "uno";
+let creditos = 1000;
+
+const selecionar = (id) => {
+  if (!carros[id]) return;
+
+  carroAtual = id;
+
+  const nome = document.getElementById("nomeCarro");
+  const descricao = document.getElementById("descricaoCarro");
+
+  if (nome) nome.textContent = carros[id].nome;
+  if (descricao) descricao.textContent = carros[id].descricao;
+
+  document.querySelectorAll(".carro-item").forEach(item => {
+    item.classList.toggle(
+      "ativo",
+      item.dataset.carro === id
+    );
+  });
+
+  mensagem("Você escolheu " + carros[id].nome);
+};
+
+document.querySelectorAll(".carro-item").forEach(item => {
+  item.addEventListener("click", () => {
+    selecionar(item.dataset.carro);
+  });
+});
+
+// CORES DA LATARIA
+const cores = {
+  vermelho: "#c62828",
+  preto: "#111111",
+  branco: "#eeeeee",
+  prata: "#aaaeb5",
+  cinza: "#555555",
+  azul: "#0756a5",
+  verde: "#16843b",
+  amarelo: "#ffd400",
+  roxo: "#7136a8",
+  laranja: "#ff6a00"
+};
+
+const seletorCor = document.getElementById("cor");
+
+if (seletorCor) {
+  seletorCor.addEventListener("change", () => {
+    const cor = cores[seletorCor.value] || seletorCor.value;
+    const lataria = document.querySelector(".lataria");
+    const teto = document.querySelector(".teto");
+
+    if (lataria) lataria.style.background = cor;
+    if (teto) teto.style.background = cor;
+  });
+}
+
+// ALTURA DA SUSPENSÃO
+const suspensao = document.getElementById("suspensao");
+
+if (suspensao) {
+  suspensao.addEventListener("input", () => {
+    const carro = document.querySelector(".carro");
+
+    if (carro) {
+      carro.style.transform =
+        `translateY(${Number(suspensao.value)}px)`;
+    }
+  });
+}
+
+// MODELO DE RODAS
+const rodas = document.getElementById("rodas");
+
+if (rodas) {
+  rodas.addEventListener("change", () => {
+    document.querySelectorAll(".roda").forEach(roda => {
+      roda.style.background = rodas.value;
+    });
+  });
+}
+
+// RACK NO TETO
+const rack = document.getElementById("rack");
+const rackVisual = document.getElementById("rackVisual");
+
+if (rack && rackVisual) {
+  rack.addEventListener("change", () => {
+    rackVisual.style.display = rack.checked ? "block" : "none";
+  });
+}
+
+// ESCADA NO TETO
+const escada = document.getElementById("escada");
+const escadaVisual = document.getElementById("escadaVisual");
+
+if (escada && escadaVisual) {
+  escada.addEventListener("change", () => {
+    escadaVisual.style.display = escada.checked ? "block" : "none";
+  });
+}
+
+// MENSAGENS
+function mensagem(texto) {
+  const elemento = document.getElementById("mensagem");
+
+  if (elemento) {
+    elemento.textContent = texto;
+  }
+}
+
+// SALVAR PERSONALIZAÇÃO
+const salvar = document.getElementById("salvar");
+
+if (salvar) {
+  salvar.addEventListener("click", () => {
+    const projeto = {
+      carro: carroAtual,
+      cor: seletorCor?.value || "vermelho",
+      suspensao: suspensao?.value || 0,
+      rodas: rodas?.value || "",
+      rack: rack?.checked || false,
+      escada: escada?.checked || false
+    };
+
+    localStorage.setItem(
+      "garagemBR",
+      JSON.stringify(projeto)
+    );
+
+    mensagem("Projeto salvo na sua garagem!");
+  });
+}
+
+// MISSÕES
+const barraMissao = document.getElementById("barraMissao");
+const statusMissao = document.getElementById("statusMissao");
+
+let missaoConcluida =
+  localStorage.getItem("missaoInicial") === "sim";
+
+if (missaoConcluida) {
+  if (barraMissao) barraMissao.style.width = "100%";
+  if (statusMissao) {
+    statusMissao.textContent = "Missão inicial concluída!";
+  }
+}
+
+const concluirMissao = document.getElementById("concluirMissao");
+
+if (concluirMissao) {
+  concluirMissao.addEventListener("click", () => {
+    if (missaoConcluida) {
+      mensagem("Você já concluiu essa missão!");
+      return;
+    }
+
+    missaoConcluida = true;
+    creditos += 500;
+
+    localStorage.setItem("missaoInicial", "sim");
+    localStorage.setItem("creditosGaragemBR", creditos);
+
+    if (barraMissao) barraMissao.style.width = "100%";
+    if (statusMissao) {
+      statusMissao.textContent = "Missão concluída! +500 créditos";
+    }
+
+    mensagem("Parabéns! Você ganhou 500 créditos!");
+  });
+}
+
+// RECUPERAR CRÉDITOS
+const creditosSalvos = localStorage.getItem("creditosGaragemBR");
+
+if (creditosSalvos !== null) {
+  creditos = Number(creditosSalvos);
+}
+
+const elementoCreditos = document.getElementById("creditos");
+
+if (elementoCreditos) {
+  elementoCreditos.textContent = creditos;
+}
+
+// CARREGAR PROJETO SALVO
+const projetoSalvo = localStorage.getItem("garagemBR");
+
+if (projetoSalvo) {
+  try {
+    const projeto = JSON.parse(projetoSalvo);
+
+    if (projeto.carro) selecionar(projeto.carro);
+
+    if (projeto.cor && seletorCor) {
+      seletorCor.value = projeto.cor;
+      seletorCor.dispatchEvent(new Event("change"));
+    }
+
+    if (projeto.suspensao !== undefined && suspensao) {
+      suspensao.value = projeto.suspensao;
+      suspensao.dispatchEvent(new Event("input"));
+    }
+
+    if (projeto.rack !== undefined && rack) {
+      rack.checked = projeto.rack;
+      rack.dispatchEvent(new Event("change"));
+    }
+
+    if (projeto.escada !== undefined && escada) {
+      escada.checked = projeto.escada;
+      escada.dispatchEvent(new Event("change"));
+    }
+  } catch (erro) {
+    console.error("Erro ao carregar projeto:", erro);
+  }
+}
+
+console.log("GARAGEM BR carregada!");
