@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>Garagem Brasil</title>
+<style>
+:root{--bg:#f3f5f7;--ink:#17212b;--muted:#687582;--dark:#101820;--green:#16a36a;--line:#e3e8ec;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--dark);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:#38d996}
+header small{color:#c5d0d8}.hero{background:linear-gradient(120deg,#101820,#1c3541);color:white;padding:42px 5% 38px}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px}.hero p{color:#d1dbe0;margin:0 0 24px;max-width:560px;line-height:1.5}
+.search{display:flex;gap:9px;max-width:760px;flex-wrap:wrap}.search input{flex:1;min-width:190px;padding:14px;border:0;border-radius:9px;font-size:15px}
+button{border:0;border-radius:9px;padding:13px 17px;background:var(--green);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#eaf6f0;color:#137b51}button.dark{background:#263944}
+main{max-width:1120px;margin:0 auto;padding:26px 5% 50px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+h2{font-size:22px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters select{padding:11px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #14233108}
+.photo{height:155px;background:linear-gradient(135deg,#dce5e8,#aebdc3);display:flex;align-items:center;justify-content:center;font-size:55px}
+.card-body{padding:15px}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#138457;font-weight:800}
+.card h3{margin:7px 0;font-size:18px}.details{font-size:13px;color:var(--muted);margin:0 0 12px}.price{font-size:21px;font-weight:800;margin:0 0 13px}
+.empty{background:white;border:1px dashed #cbd5dc;padding:28px;border-radius:12px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}
+.dialog{background:white;border-radius:15px;padding:22px;width:min(100%,460px);max-height:90vh;overflow:auto}
+.dialog h2{margin-bottom:16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.actions{display:flex;gap:9px;margin-top:18px}.actions button{flex:1}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:520px){header{padding:15px 5%}.hero{padding-top:32px}.section-head button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand">GARAGEM <span>BRASIL</span></div><small>Seu próximo veículo começa aqui.</small></header>
+<section class="hero">
+  <h1>Encontre seu próximo veículo.</h1>
+  <p>Uma vitrine simples para anunciar, descobrir e comparar carros e motos.</p>
+  <div class="search"><input id="search" type="search" placeholder="Busque por marca, modelo ou cidade"><button onclick="render()">Buscar veículos</button></div>
+</section>
+<main>
+  <div class="section-head"><h2>Veículos anunciados</h2><button onclick="openModal()">＋ Anunciar veículo</button></div>
+  <div class="filters">
+    <select id="type" onchange="render()"><option value="">Todos os tipos</option><option>Carro</option><option>Moto</option></select>
+    <select id="sort" onchange="render()"><option value="new">Mais recentes</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select>
+  </div>
+  <div class="grid" id="list"></div>
+</main>
+<footer>GARAGEM BRASIL • Protótipo inicial. Os anúncios ficam salvos neste aparelho.</footer>
+<div class="modal" id="modal">
+ <div class="dialog">
+  <h2>Anunciar veículo</h2>
+  <form id="form">
+   <div class="field"><label for="title">Marca e modelo</label><input id="title" required placeholder="Ex.: Honda Civic"></div>
+   <div class="field"><label for="kind">Tipo</label><select id="kind"><option>Carro</option><option>Moto</option></select></div>
+   <div class="field"><label for="year">Ano</label><input id="year" type="number" min="1950" max="2035" required placeholder="2020"></div>
+   <div class="field"><label for="price">Preço (R$)</label><input id="price" type="number" min="1" required placeholder="65000"></div>
+   <div class="field"><label for="city">Cidade/UF</label><input id="city" required placeholder="Betim/MG"></div>
+   <div class="field"><label for="phone">WhatsApp para contato</label><input id="phone" required placeholder="(31) 99999-9999"></div>
+   <div class="actions"><button type="button" class="dark" onclick="closeModal()">Cancelar</button><button type="submit">Publicar anúncio</button></div>
+   <p class="notice">Nesta primeira versão, os dados ficam armazenados apenas no navegador deste aparelho. Ainda não há cadastro de usuários, servidor ou publicação pública.</p>
+  </form>
+ </div>
+</div>
+<script>
+const key='garagemBrasilAds';
+const samples=[
+ {title:'Toyota Corolla XEi',kind:'Carro',year:2021,price:112900,city:'Betim/MG',phone:'',icon:'🚘'},
+ {title:'Honda CG 160',kind:'Moto',year:2023,price:16900,city:'Belo Horizonte/MG',phone:'',icon:'🏍️'},
+ {title:'Chevrolet Onix LT',kind:'Carro',year:2020,price:58900,city:'Contagem/MG',phone:'',icon:'🚗'}
+];
+function getAds(){try{return JSON.parse(localStorage.getItem(key))||samples}catch(e){return samples}}
+function money(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const type=document.getElementById('type').value;
+ let ads=getAds().filter(a=>(!type||a.kind===type)&&(`${a.title} ${a.city} ${a.year}`).toLowerCase().includes(q));
+ const sort=document.getElementById('sort').value;
+ if(sort==='low')ads.sort((a,b)=>a.price-b.price);
+ if(sort==='high')ads.sort((a,b)=>b.price-a.price);
+ const list=document.getElementById('list');
+ list.innerHTML=ads.length?ads.map(a=>`<article class="card"><div class="photo">${a.icon|| (a.kind==='Moto'?'🏍️':'🚗')}</div><div class="card-body"><div class="tag">${a.kind}</div><h3>${escapeHtml(a.title)}</h3><p class="details">${a.year} • ${escapeHtml(a.city)}</p><p class="price">${money(a.price)}</p>${a.phone?`<button class="secondary" onclick="contact('${encodeURIComponent(a.phone)}')">Ver contato</button>`:'<span class="details">Anúncio demonstrativo</span>'}</div></article>`).join(''):'<div class="empty">Nenhum veículo encontrado. Que tal anunciar o primeiro?</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function contact(phone){alert('WhatsApp informado pelo vendedor: '+decodeURIComponent(phone))}
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ads=getAds();
+ ads.unshift({title:document.getElementById('title').value.trim(),kind:document.getElementById('kind').value,year:Number(document.getElementById('year').value),price:Number(document.getElementById('price').value),city:document.getElementById('city').value.trim(),phone:document.getElementById('phone').value.trim(),icon:document.getElementById('kind').value==='Moto'?'🏍️':'🚗'});
+ localStorage.setItem(key,JSON.stringify(ads));e.target.reset();closeModal();render();
+});
+render();
+</script>
+</body>
+</html>
